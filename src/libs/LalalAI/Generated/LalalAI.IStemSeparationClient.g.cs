@@ -28,8 +28,7 @@ namespace LalalAI
     /// Models from oldest to newest: phoenix (2022) → orion (2023) → perseus (2024) → andromeda (2025).<br/>
     /// lynx, cepheus and lyra are not in this series: lynx and cepheus are separate models for the `voice` stem, lyra for the `music` stem.<br/>
     /// **4. Test on your own audio**<br/>
-    /// On some material an older model works better, for example on noisy vintage recordings. It is rare, but it happens.<br/>
-    /// If the result is not good enough, try another `splitter` on a few of your files.<br/>
+    /// If the `auto` result is not good enough, try another `splitter` on a few of your files, if the endpoint accepts one for your stems.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
     /// </summary>
