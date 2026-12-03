@@ -5,13 +5,13 @@ namespace LalalAI
 {
     /// <summary>
     /// The LALAL.AI API splits audio into stems, such as vocals, instruments, or a voice and its background noise, and changes voices.<br/>
-    /// **Authentication**: send your license key in the `X-License-Key` header of every request.<br/>
+    /// **Authentication**: send your license key in the `X-License-Key` header of every request, including downloads of result files. Never put the key in a URL.<br/>
     /// **Quick start**<br/>
     /// 1. Upload a file with `/upload/`. The `id` from the response is your `source_id`.<br/>
     /// 2. Start a task with this `source_id` and get a `task_id`.<br/>
     ///    Which endpoint fits your audio is explained in [Stem Separation](#tag/stem-separation): for a song it is `/split/stem_separator/`, for speech with noise `/split/voice_clean/`.<br/>
     /// 3. Poll `/check/` with the `task_id` until the task is done.<br/>
-    /// 4. Download the result files from the URLs in the `/check/` response.<br/>
+    /// 4. Download the result files from the URLs in the `/check/` response, with the same `X-License-Key` header.<br/>
     /// 5. Optionally, delete the file and its results from our servers with `/delete/`.<br/>
     /// If no httpClient is provided, a new one will be created.<br/>
     /// If no baseUri is provided, the default baseUri from OpenAPI spec will be used.
@@ -106,8 +106,7 @@ namespace LalalAI
         /// Models from oldest to newest: phoenix (2022) → orion (2023) → perseus (2024) → andromeda (2025).<br/>
         /// lynx, cepheus and lyra are not in this series: lynx and cepheus are separate models for the `voice` stem, lyra for the `music` stem.<br/>
         /// **4. Test on your own audio**<br/>
-        /// On some material an older model works better, for example on noisy vintage recordings. It is rare, but it happens.<br/>
-        /// If the result is not good enough, try another `splitter` on a few of your files.
+        /// If the `auto` result is not good enough, try another `splitter` on a few of your files, if the endpoint accepts one for your stems.
         /// </summary>
         public StemSeparationClient StemSeparation => new StemSeparationClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
