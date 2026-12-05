@@ -377,7 +377,7 @@
             }
           }
         },
-        "description": "\nDeletes the source file and all its result files from our servers.\n\n- Call it only when the tasks of this file are done: it cancels running tasks started with the same license key, and the others lose their file.\n- Only the files are deleted, not the processing history.\n- `/check/` keeps returning the task with its download links. Because of CDN caching the links can work for up to one hour after deletion, then they return 404.\n",
+        "description": "\nDeletes the source file and all its result files from our servers.\n\n- Call it only when the tasks of this file are done: it cancels running tasks started with the same license, and the others lose their file.\n- Only the files are deleted, not the processing history.\n- `/check/` keeps returning the task with its download links. Because of CDN caching the links can work for up to one hour after deletion, then they return 404.\n",
         "tags": [
           "Common"
         ],
@@ -2795,7 +2795,7 @@
   "tags": [
     {
       "name": "Common",
-      "description": "\nEndpoints every task uses: upload a file, follow its tasks, get the results, clean up.\n\n- One `source_id` from `/upload/` can start several tasks, for example vocals and drums from the same song.\n- Poll all your tasks with one `/check/` request: it takes up to 200 `task_ids` and allows 30 requests per minute.\n- A task stays in `/check/` for 24 hours after it finishes.\n- `/cancel/all/` and `/delete/` cancel only the tasks started with the same license key as the request.\n"
+      "description": "\nEndpoints every task uses: upload a file, follow its tasks, get the results, clean up.\n\n- One `source_id` from `/upload/` can start several tasks, for example vocals and drums from the same song.\n- Poll all your tasks with one `/check/` request: it takes up to 200 `task_ids` and allows 30 requests per minute.\n- A task stays in `/check/` for 24 hours after it finishes.\n- `/cancel/all/` and `/delete/` cancel only the tasks started with the same license as the request, including those started before its key was changed.\n"
     },
     {
       "name": "Stem Separation",
