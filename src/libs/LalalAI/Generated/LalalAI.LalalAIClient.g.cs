@@ -73,7 +73,7 @@ namespace LalalAI
         /// - One `source_id` from `/upload/` can start several tasks, for example vocals and drums from the same song.<br/>
         /// - Poll all your tasks with one `/check/` request: it takes up to 200 `task_ids` and allows 30 requests per minute.<br/>
         /// - A task stays in `/check/` for 24 hours after it finishes.<br/>
-        /// - `/cancel/all/` and `/delete/` cancel only the tasks started with the same license key as the request.
+        /// - `/cancel/all/` and `/delete/` cancel only the tasks started with the same license as the request, including those started before its key was changed.
         /// </summary>
         public CommonClient Common => new CommonClient(HttpClient, baseUri: null, authorizations: Authorizations, options: Options)
         {
